@@ -1,0 +1,23 @@
+:root {
+  --black: #000;
+  --navy: #13203f;
+  --navy-2: #3a4560; /* progress track on navy */
+  --orange: #fba313;
+  --grey: #e4e4e4;
+  --grey-2: #d9d9d9; /* dial track */
+  --white: #fff;
+  --radius: 22px;
+  font-family: 'Segoe UI', system-ui, -apple-system, Roboto, sans-serif;
+  color: var(--black);
+  background: var(--grey);
+  -webkit-tap-highlight-color: transparent;
+}
+* { box-sizing: border-box; }
+body { margin: 0; }
+/* phone-width column, centered on desktop */
+#app { max-width: 420px; min-height: 100vh; min-height: 100dvh; padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left); margin: 0 auto; background: var(--white); display: flex; flex-direction: column; }
+button { font: inherit; cursor: pointer; }
+button:disabled { cursor: not-allowed; opacity: 0.45; }
+:focus-visible { outline: 3px solid var(--orange); outline-offset: 2px; }
+.btn-primary { width: 100%; border: 0; border-radius: 18px; padding: 20px; background: var(--orange); color: var(--black); font-weight: 700; font-size: 1.15rem; }
+.btn-secondary { width: 100%; border: 2px solid var(--navy); border-radius: 18px; padding: 16px; background: var(--white); color: var(--navy); font-weight: 700; font-size: 1rem; }

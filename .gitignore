@@ -1,0 +1,23 @@
+# dependencies (bun install)
+node_modules/
+
+# build output (bun run build / vite build)
+dist/
+
+# logs and caches
+*.log
+bun-debug.log*
+.cache/
+.vite/
+coverage/
+
+# local env files
+.env
+.env.*
+!.env.example
+
+# editor and OS files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
