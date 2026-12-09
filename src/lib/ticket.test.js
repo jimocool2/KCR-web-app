@@ -22,8 +22,8 @@ test('absolute ISO times parse, invalid ones fail', () => {
 
 test('price is proportional, rounded to the cent', () => {
   expect(priceCents(5)).toBe(13);
-  expect(priceCents(30)).toBe(80);
-  expect(priceCents(240)).toBe(640);
+  expect(priceCents(30)).toBe(75);
+  expect(priceCents(240)).toBe(600);
   expect(formatPrice(80)).toBe('0,80 €');
 });
 

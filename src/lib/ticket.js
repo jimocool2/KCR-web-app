@@ -1,6 +1,6 @@
 // Pure ticket / price logic. No DOM except the localStorage helpers at the bottom.
 
-export const PRICE_CENTS_PER_HOUR = 160;
+export const PRICE_CENTS_PER_HOUR = 150;
 export const STEP_MIN = 5;
 export const MAX_EXT_MIN = 240;
 export const DEFAULT_EXT_MIN = 30;

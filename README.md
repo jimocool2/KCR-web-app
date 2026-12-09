@@ -6,7 +6,7 @@ Live: https://jimocool2.github.io/KCR-web-app/ · Repo: https://github.com/jimoc
 
 ## What it is
 
-Scan the QR code on a parking ticket → parking meter screen with a countdown → extend parking with a dial (5-minute steps, up to 4 h, 1.60 €/h) → mock card checkout → success.
+Scan the QR code on a parking ticket → parking meter screen with a countdown → extend parking with a dial (5-minute steps, up to 4 h, 1.50 €/h) → mock card checkout → success.
 
 There is no backend. The payment is a demo: nothing is charged and nothing is sent anywhere. The UI is available in Slovenian (default) and English (toggle in the header).
 
