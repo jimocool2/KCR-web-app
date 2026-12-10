@@ -99,11 +99,11 @@
   main { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 28px; padding: 40px 20px 20px; background: var(--grey); }
   .card { width: 100%; background: var(--white); padding: 32px 24px 20px; }
   .viewfinder { position: relative; aspect-ratio: 1; display: grid; place-items: center; color: var(--black); }
-  video { position: absolute; inset: 14%; width: 72%; height: 72%; object-fit: cover; visibility: hidden; }
+  video { position: absolute; inset: 14%; width: 72%; height: 72%; object-fit: cover; } /* not visibility:hidden: suspected to stop frame rendering on Android */
   /* live: fullscreen camera; the round button below floats over it as "close" */
-  video.live { visibility: visible; position: fixed; inset: 0; width: 100%; height: 100%; z-index: 10; }
+  video.live { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 10; }
   .cam.on { position: fixed; bottom: calc(24px + env(safe-area-inset-bottom)); left: calc(50% - 50px); z-index: 11; margin: 0; }
-  .qr { width: 62%; }
+  .qr { width: 62%; position: relative; z-index: 1; }
   /* corner brackets and mid-edge ticks */
   .c, .m { position: absolute; border: 0 solid #555; }
   .c { width: 26px; height: 26px; border-width: 3px; }
