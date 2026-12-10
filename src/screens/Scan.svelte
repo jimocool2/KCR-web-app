@@ -83,9 +83,13 @@
   <p class="hint">{t('cameraWhy')}</p>
 
   <button class="cam" class:on onclick={toggle} aria-label={on ? t('stopCamera') : t('startCamera')} aria-pressed={on}>
-    <svg viewBox="0 0 24 24" width="44" height="44" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round" aria-hidden="true">
-      <path d="M4 8.5A1.5 1.5 0 0 1 5.5 7h2l1-1.5h7L16.5 7h2A1.5 1.5 0 0 1 20 8.5v9a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 17.5z" />
-      <circle cx="12" cy="13" r="3" />
+    <svg viewBox="0 0 24 24" width="44" height="44" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">
+      {#if on}
+        <path d="M6 6l12 12M18 6L6 18" />
+      {:else}
+        <path d="M4 8.5A1.5 1.5 0 0 1 5.5 7h2l1-1.5h7L16.5 7h2A1.5 1.5 0 0 1 20 8.5v9a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 17.5z" />
+        <circle cx="12" cy="13" r="3" />
+      {/if}
     </svg>
   </button>
 
@@ -102,7 +106,7 @@
   video { position: absolute; inset: 14%; width: 72%; height: 72%; object-fit: cover; } /* not visibility:hidden: suspected to stop frame rendering on Android */
   /* live: fullscreen camera; the round button below floats over it as "close" */
   video.live { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 10; }
-  .cam.on { position: fixed; bottom: calc(24px + env(safe-area-inset-bottom)); left: calc(50% - 50px); z-index: 11; margin: 0; }
+  .cam.on { position: relative; z-index: 11; } /* stays in flow, so no layout shift; just rises above the fullscreen video */
   .qr { width: 62%; position: relative; z-index: 1; }
   /* corner brackets and mid-edge ticks */
   .c, .m { position: absolute; border: 0 solid #555; }
