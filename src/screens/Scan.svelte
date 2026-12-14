@@ -4,11 +4,14 @@
   import { navigate } from '../lib/router.svelte.js';
   import { parseTicket } from '../lib/ticket.js';
   import { t } from '../lib/i18n.svelte.js';
+  import LangToggle from '../lib/LangToggle.svelte';
 
   let video;
   let scanner;
   let on = $state(false);
   let error = $state('');
+  let multi = $state(false); // more than one camera: show the flip button
+  let facing = 'environment';
   let quietUntil = 0; // debounce: ignore results while an "invalid" message shows
   let msgTimer;
 
@@ -42,6 +45,11 @@
   // ask for the camera on open; the button stays as a retry (iOS may need the tap)
   onMount(toggle);
 
+  function flip() {
+    facing = facing === 'environment' ? 'user' : 'environment';
+    scanner.setCamera(facing);
+  }
+
   async function toggle() {
     if (on) {
       scanner.stop();
@@ -57,6 +65,7 @@
       });
       await scanner.start(); // must run inside the tap handler for iOS
       on = true;
+      multi = (await QrScanner.listCameras()).length > 1;
     } catch {
       error = 'cameraError'; // stays until retry, so the cause isn't missed
     }
@@ -64,6 +73,10 @@
 </script>
 
 <main>
+  <header>
+    <h1>{t('title')}</h1>
+    <LangToggle />
+  </header>
   <div class="card">
     <div class="viewfinder">
       <!-- always mounted so the scanner can attach to it -->
@@ -82,8 +95,16 @@
 
   <p class="hint">{t('cameraWhy')}</p>
 
+  {#if on && multi}
+    <button class="flip" onclick={flip} aria-label={t('switchCamera')}>
+      <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M20 7H8a4 4 0 0 0-4 4v1M4 17h12a4 4 0 0 0 4-4v-1M17 4l3 3-3 3M7 14l-3 3 3 3" />
+      </svg>
+    </button>
+  {/if}
+
   <button class="cam" class:on onclick={toggle} aria-label={on ? t('stopCamera') : t('startCamera')} aria-pressed={on}>
-    <svg viewBox="0 0 24 24" width="44" height="44" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">
+    <svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">
       {#if on}
         <path d="M6 6l12 12M18 6L6 18" />
       {:else}
@@ -100,16 +121,19 @@
 </main>
 
 <style>
-  main { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 28px; padding: 40px 20px 20px; background: var(--grey); }
-  .card { width: 100%; background: var(--white); padding: 32px 24px 20px; }
-  .viewfinder { position: relative; aspect-ratio: 1; display: grid; place-items: center; color: var(--black); }
+  main { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 20px; padding: 0 24px 24px; }
+  header { align-self: stretch; margin: 0 -24px; display: flex; justify-content: space-between; align-items: center; background: var(--navy); color: var(--white); padding: 20px 24px; border-radius: 0 0 var(--radius) var(--radius); }
+  h1 { margin: 0; font-size: 1.15rem; font-weight: 800; }
+  .card { width: 100%; background: var(--white); padding: 8px 8px 0; }
+  .viewfinder { position: relative; aspect-ratio: 1; display: grid; place-items: center; color: var(--navy); }
   video { position: absolute; inset: 14%; width: 72%; height: 72%; object-fit: cover; } /* not visibility:hidden: suspected to stop frame rendering on Android */
   /* live: fullscreen camera; the round button below floats over it as "close" */
   video.live { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 10; }
-  .cam.on { position: relative; z-index: 11; } /* stays in flow, so no layout shift; just rises above the fullscreen video */
+  .cam.on { position: relative; z-index: 11; background: var(--navy); color: var(--white); }
+  .flip { position: fixed; top: calc(16px + env(safe-area-inset-top)); right: 16px; z-index: 11; width: 48px; height: 48px; border-radius: 50%; border: 0; background: var(--navy); color: var(--white); display: grid; place-items: center; padding: 0; } /* stays in flow, so no layout shift; just rises above the fullscreen video */
   .qr { width: 62%; position: relative; z-index: 1; }
   /* corner brackets and mid-edge ticks */
-  .c, .m { position: absolute; border: 0 solid #555; }
+  .c, .m { position: absolute; border: 0 solid var(--orange); }
   .c { width: 26px; height: 26px; border-width: 3px; }
   .tl { top: 0; left: 0; border-right-width: 0; border-bottom-width: 0; }
   .tr { top: 0; right: 0; border-left-width: 0; border-bottom-width: 0; }
@@ -124,7 +148,7 @@
   .mr { right: 0; border-left-width: 0; }
   .hint { margin: 20px 0 0; text-align: center; font-size: 0.95rem; }
   .msg { margin: 8px 0 0; min-height: 1.3em; text-align: center; font-weight: 700; color: #b00020; }
-  .cam { width: 100px; height: 100px; margin-top: auto; border-radius: 50%; border: 2px solid var(--black); background: var(--white); color: var(--black); display: grid; place-items: center; padding: 0; }
+  .cam { width: 68px; height: 68px; margin-top: auto; border-radius: 50%; border: 0; background: var(--orange); color: var(--navy); display: grid; place-items: center; padding: 0; }
   nav { display: flex; gap: 20px; }
   nav button { border: 0; background: none; padding: 8px; font-size: 0.85rem; color: #555; text-decoration: underline; }
 </style>

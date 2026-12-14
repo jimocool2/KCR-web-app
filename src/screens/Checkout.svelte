@@ -142,6 +142,7 @@
   .summary { margin: 16px 20px 0; padding: 4px 16px; border-radius: 18px; background: var(--grey); }
   .row { display: flex; justify-content: space-between; padding: 10px 0; font-size: 1rem; }
   .row + .row { border-top: 1px solid var(--grey-2); }
+  .row.total { border-top-color: var(--orange); border-top-width: 2px; }
   .total { font-size: 1.15rem; }
   .body { display: flex; flex-direction: column; gap: 14px; padding: 20px; }
   label { display: flex; flex-direction: column; gap: 6px; font-weight: 700; font-size: 0.95rem; flex: 1; min-width: 0; }
